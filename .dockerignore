@@ -1,0 +1,7 @@
+target
+.git
+.idea
+*.iml
+benchmarks/results
+README.md
+HOW_IT_WORKS.md

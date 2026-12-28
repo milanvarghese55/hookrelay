@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HookRelay Ops</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f1419'/><path d='M8 16h16M16 8v16' stroke='%233dd6c6' stroke-width='3'/></svg>" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Reliable webhook delivery</p>
+      <h1>HookRelay</h1>
+    </div>
+    <nav>
+      <a href="/swagger-ui.html">API docs</a>
+      <a href="/actuator/prometheus">Prometheus</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="metrics" id="metrics">
+      <article><span>Pending</span><strong id="m-pending">–</strong></article>
+      <article><span>In flight</span><strong id="m-inflight">–</strong></article>
+      <article><span>Succeeded</span><strong id="m-succeeded">–</strong></article>
+      <article><span>Dead letter</span><strong id="m-dlq">–</strong></article>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Demo receiver</h2>
+          <span id="receiver-mode" class="pill">SUCCESS</span>
+        </div>
+        <p class="muted">Toggle how the built-in consumer behaves, then send a test event.</p>
+        <div class="modes">
+          <button data-mode="SUCCESS">200 OK</button>
+          <button data-mode="FAIL">500 Fail</button>
+          <button data-mode="RATE_LIMIT">429 Rate Limit</button>
+          <button data-mode="SLOW">Slow Latency</button>
+        </div>
+        <div class="actions">
+          <button class="primary" id="send-test">Send Test Event</button>
+        </div>
+        <p id="flash" class="flash" hidden></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Endpoints</h2>
+        </div>
+        <div id="endpoints" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Recent deliveries</h2>
+      </div>
+      <div id="deliveries" class="table-wrap"></div>
+    </section>
+
+    <section class="panel" id="timeline-panel" hidden>
+      <div class="panel-head">
+        <h2>Attempt timeline</h2>
+        <button id="close-timeline">Close</button>
+      </div>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

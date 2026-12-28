@@ -1,0 +1,32 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+hookrelay:
+  worker:
+    enabled: true
+    pool-size: 4
+    batch-size: 8
+    poll-interval-ms: 40
+  lease:
+    duration-ms: 10000
+    reaper-interval-ms: 250
+  backoff:
+    base-ms: 40
+    cap-ms: 200
+  circuit:
+    failure-threshold: 3
+    cooldown-ms: 800
+    tick-interval-ms: 100
+  secret-rotation:
+    grace-period-ms: 60000
+  signature:
+    tolerance-seconds: 300
+  demo:
+    enabled: true
+  http:
+    connect-timeout-ms: 2000
