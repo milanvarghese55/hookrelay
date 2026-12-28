@@ -32,8 +32,19 @@ async function refresh() {
   document.querySelectorAll("[data-mode]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.mode === receiver.mode);
   });
+  renderSignature(receiver.received && receiver.received[0]);
   renderEndpoints(endpoints);
   renderDeliveries(deliveries);
+}
+
+function renderSignature(last) {
+  if (!last || !last.signature) {
+    $("sig-status").textContent = "waiting";
+    $("sig-header").textContent = "No deliveries yet.";
+    return;
+  }
+  $("sig-status").textContent = `HTTP ${last.status}`;
+  $("sig-header").textContent = last.signature;
 }
 
 function renderEndpoints(endpoints) {

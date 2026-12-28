@@ -35,6 +35,10 @@ button.primary { background: var(--accent); color: #06221f; border-color: transp
 button.active { outline: 2px solid var(--accent); }
 .pill { border-radius: 999px; padding: 4px 10px; font-size: 12px; background: #22303c; }
 .flash { background: #12352f; color: var(--accent); padding: 8px 10px; border-radius: 8px; }
+.signed { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.signed .panel-head { margin-bottom: 6px; }
+.signed h2 { font-size: 15px; }
+.sig { display: block; margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #101820; color: var(--accent); font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace; font-size: 13px; line-height: 1.5; word-break: break-all; }
 .table-wrap { overflow: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
