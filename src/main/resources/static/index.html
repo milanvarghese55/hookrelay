@@ -44,6 +44,14 @@
           <button class="primary" id="send-test">Send Test Event</button>
         </div>
         <p id="flash" class="flash" hidden></p>
+        <div class="signed">
+          <div class="panel-head">
+            <h2>Last signed delivery</h2>
+            <span id="sig-status" class="pill">waiting</span>
+          </div>
+          <p class="muted">HMAC-SHA256 <code>X-HookRelay-Signature</code> captured by the demo receiver.</p>
+          <code id="sig-header" class="sig">No deliveries yet.</code>
+        </div>
       </div>
 
       <div class="panel">

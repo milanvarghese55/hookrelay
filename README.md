@@ -2,6 +2,10 @@
 
 Reliable webhook delivery and a PostgreSQL-backed distributed job queue.
 
+![HookRelay ops dashboard delivering, retrying, and replaying a signed webhook](docs/demo.gif)
+
+Live ops dashboard against PostgreSQL: create the demo endpoint, ingest an event, inspect the HMAC-SHA256 signature, watch retries exhaust into the dead-letter queue, then replay.
+
 HookRelay accepts events, fans them out to subscribed HTTPS endpoints, signs every POST with HMAC-SHA256, retries transient failures with full-jitter backoff, isolates dead consumers with a per-endpoint circuit breaker, and parks exhausted work in a dead-letter queue that operators can replay.
 
 ## Architecture
